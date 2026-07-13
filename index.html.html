@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сайт Брифі — NIISHA.DEV</title>
+<style>
+  :root {
+    --brand: #2D5F8A;
+    --brand-light: #EAF2FA;
+    --brand-dark: #1a3d5c;
+    --accent: #F4A500;
+    --accent-bg: #FFF8E7;
+    --kz: #006633;
+    --ru: #CC0000;
+    --success: #16a34a;
+    --border: #D0DCEA;
+    --gray: #6b7280;
+    --light: #f8fafc;
+    --dark: #1e293b;
+    --radius: 12px;
+    --shadow: 0 4px 24px rgba(45,95,138,0.10);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #EAF2FA 0%, #f0f7ff 50%, #fff8e7 100%);
+    min-height: 100vh;
+    color: var(--dark);
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--brand);
+    color: #fff;
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.18);
+  }
+  .header-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo { font-size: 1.2rem; font-weight: 800; letter-spacing: 1px; }
+  .logo span { color: var(--accent); }
+  .header-sub { font-size: 0.78rem; opacity: 0.7; margin-top: 2px; }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--brand) 0%, #1a4f7a 60%, #0f3456 100%);
+    color: #fff;
+    text-align: center;
+    padding: 60px 24px 50px;
+  }
+  .hero h1 { font-size: 2rem; font-weight: 900; margin-bottom: 8px; }
+  .hero h1 span { color: var(--accent); }
+  .hero .sub { font-size: 1rem; opacity: 0.8; margin-bottom: 6px; }
+  .hero .note {
+    display: inline-block;
+    background: rgba(244,165,0,0.18);
+    border: 1px solid rgba(244,165,0,0.4);
+    color: #ffe082;
+    border-radius: 24px;
+    padding: 6px 18px;
+    font-size: 0.82rem;
+    margin-top: 14px;
+  }
+
+  /* ── PROGRESS BAR ── */
+  .progress-wrap {
+    background: rgba(255,255,255,0.15);
+    border-radius: 8px;
+    height: 6px;
+    max-width: 500px;
+    margin: 22px auto 0;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 8px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+  .progress-label { font-size: 0.78rem; opacity: 0.7; margin-top: 6px; }
+
+  /* ── FORM WRAPPER ── */
+  .form-wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 32px 16px 60px;
+  }
+
+  /* ── SECTION CARD ── */
+  .section-card {
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 28px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .section-head {
+    background: var(--brand);
+    color: #fff;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-head .icon { font-size: 1.4rem; }
+  .section-head .titles {}
+  .section-head .kz-title { font-size: 1rem; font-weight: 700; }
+  .section-head .ru-title { font-size: 0.78rem; opacity: 0.75; margin-top: 2px; }
+  .section-body { padding: 24px; }
+
+  /* ── FIELD ── */
+  .field { margin-bottom: 20px; }
+  .field:last-child { margin-bottom: 0; }
+
+  .field label {
+    display: block;
+    margin-bottom: 6px;
+  }
+  .field label .kz { font-weight: 600; color: var(--kz); font-size: 0.9rem; }
+  .field label .ru { color: var(--ru); font-style: italic; font-size: 0.8rem; margin-left: 8px; opacity: 0.85; }
+  .field label .req { color: var(--accent); margin-left: 4px; }
+
+  .field input[type="text"],
+  .field input[type="email"],
+  .field input[type="tel"],
+  .field input[type="url"],
+  .field input[type="number"],
+  .field textarea,
+  .field select {
+    width: 100%;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 11px 14px;
+    font-size: 0.93rem;
+    font-family: inherit;
+    background: var(--light);
+    color: var(--dark);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+  .field input:focus,
+  .field textarea:focus,
+  .field select:focus {
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px rgba(45,95,138,0.10);
+    background: #fff;
+  }
+  .field textarea { min-height: 90px; resize: vertical; }
+
+  /* ── CHECKBOX / RADIO GROUP ── */
+  .check-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 4px;
+  }
+  .check-group label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--light);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 14px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    transition: border-color 0.2s, background 0.2s;
+    margin: 0;
+  }
+  .check-group label:hover { border-color: var(--brand); background: var(--brand-light); }
+  .check-group input[type="checkbox"]:checked + span,
+  .check-group input[type="radio"]:checked + span { color: var(--brand); font-weight: 600; }
+  .check-group label:has(input:checked) {
+    border-color: var(--brand);
+    background: var(--brand-light);
+  }
+  .check-group input { accent-color: var(--brand); }
+
+  /* ── FILE UPLOAD ── */
+  .file-zone {
+    border: 2px dashed var(--border);
+    border-radius: 10px;
+    padding: 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    background: var(--light);
+    position: relative;
+  }
+  .file-zone:hover { border-color: var(--brand); background: var(--brand-light); }
+  .file-zone input[type="file"] {
+    position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
+  }
+  .file-zone .fz-icon { font-size: 2rem; margin-bottom: 8px; }
+  .file-zone .fz-title { font-weight: 600; color: var(--brand); font-size: 0.95rem; }
+  .file-zone .fz-hint { font-size: 0.78rem; color: var(--gray); margin-top: 4px; }
+  .file-preview { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .file-chip {
+    background: var(--brand-light);
+    border: 1px solid var(--brand);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 0.78rem;
+    color: var(--brand);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .file-chip .rm { cursor: pointer; color: var(--ru); font-weight: 700; }
+
+  /* ── NOTE BOX ── */
+  .note-box {
+    background: var(--accent-bg);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    font-size: 0.85rem;
+    color: #7a5000;
+  }
+  .note-box .kz { font-weight: 600; display: block; }
+  .note-box .ru { font-style: italic; opacity: 0.85; display: block; margin-top: 3px; }
+
+  /* ── TWO COL ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media(max-width:600px){ .two-col { grid-template-columns: 1fr; } }
+
+  /* ── DIVIDER ── */
+  .sub-section {
+    border-top: 1.5px solid var(--brand-light);
+    padding-top: 20px;
+    margin-top: 20px;
+  }
+  .sub-section-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--brand);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* ── SUBMIT BUTTON ── */
+  .submit-wrap { text-align: center; margin-top: 32px; }
+  .btn-submit {
+    background: linear-gradient(135deg, var(--brand) 0%, #1a3d5c 100%);
+    color: #fff;
+    border: none;
+    border-radius: 40px;
+    padding: 16px 48px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 24px rgba(45,95,138,0.25);
+    transition: transform 0.15s, box-shadow 0.15s;
+    letter-spacing: 0.5px;
+  }
+  .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(45,95,138,0.30); }
+  .btn-submit:active { transform: none; }
+  .submit-note { font-size: 0.8rem; color: var(--gray); margin-top: 10px; }
+
+  /* ── SUCCESS ── */
+  .success-screen {
+    display: none;
+    text-align: center;
+    padding: 60px 24px;
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin: 32px auto;
+    max-width: 500px;
+  }
+  .success-screen .icon { font-size: 4rem; margin-bottom: 16px; }
+  .success-screen h2 { color: var(--success); font-size: 1.5rem; }
+  .success-screen p { color: var(--gray); margin-top: 8px; font-size: 0.95rem; }
+
+  /* ── FOOTER ── */
+  .site-footer {
+    background: var(--brand-dark);
+    color: rgba(255,255,255,0.7);
+    text-align: center;
+    padding: 20px;
+    font-size: 0.82rem;
+  }
+  .site-footer a { color: var(--accent); text-decoration: none; }
+
+  /* ── STEP BADGE ── */
+  .step-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.82rem;
+    border-radius: 50%;
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+  }
+
+  /* ── REQUIRED STAR ── */
+  .req { color: #e53e3e; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <div>
+      <div class="logo">🌐 NIISHA<span>.DEV</span></div>
+      <div class="header-sub">Кәсіби сайт жасау / Профессиональная разработка сайтов</div>
+    </div>
+    <div style="text-align:right; font-size:0.8rem; opacity:0.75;">
+      📞 +7 778 019 7491<br>wa.me/77780197491
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Сайт Тапсырысының <span>Брифі</span></h1>
+  <p class="sub">Бриф на разработку сайта</p>
+  <p style="opacity:0.75; font-size:0.85rem; margin-top:6px;">
+    Барлық өрісті толтырыңыз — бұл сіздің сайтыңыздың сапасына тікелей әсер етеді
+  </p>
+  <div class="note">⏱ Толтыру уақыты: шамамен 15–20 минут</div>
+  <div class="progress-wrap">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+  <div class="progress-label" id="progressLabel">0% аяқталды / заполнено</div>
+</div>
+
+<!-- FORM -->
+<div class="form-wrap">
+
+<form id="briefForm"
+      action="https://formsubmit.co/minaikhan.saltanat@gmail.com"
+      method="POST"
+      enctype="multipart/form-data">
+
+  <!-- Honeypot spam protection -->
+  <input type="text" name="_honey" style="display:none">
+  <input type="hidden" name="_captcha" value="false">
+  <input type="hidden" name="_subject" value="🌐 Жаңа сайт тапсырысы брифі — NIISHA.DEV">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_next" value="">
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- 1. COMPANY INFO -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div class="section-card">
+    <div class="section-head">
+      <span class="icon">🏢</span>
+      <div class="titles">
+        <div class="kz-title">1. Компания туралы жалпы ақпарат</div>
+        <div class="ru-title">1. Общая информация о компании</div>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <div class="two-col">
+        <div class="field">
+          <label>
+            <span class="kz">Компанияның толық атауы <span class="req">*</span></span>
+            <span class="ru">Полное название компании</span>
+          </label>
+          <input type="text" name="company_name" required placeholder="ЖШС / ИП / Атауы...">
+        </div>
+        <div class="field">
+          <label>
+            <span class="kz">Бизнес ниша / Сала <span class="req">*</span></span>
+            <span class="ru">Ниша / Сфера деятельности</span>
+          </label>
+          <input type="text" name="niche" required placeholder="Сұлулық салоны, Дәрігер...">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>
+          <span class="kz">Негізгі қызметтер / Өнімдер <span class="req">*</span></span>
+          <span class="ru">Основные услуги / Товары</span>
+        </label>
+        <textarea name="services" required placeholder="Маникюр, шаш стрижкасы, массаж..."></textarea>
+      </div>
+
+      <div class="field">
+        <label>
+          <span class="kz">Компанияның ерекшелігі — Неге сізді таңдайды? <span class="req">*</span></span>
+          <span class="ru">Уникальность компании — Почему выбирают вас?</span>
+        </label>
+        <textarea name="usp" required placeholder="Біздің ерекшелігіміз..."></textarea>
+      </div>
+
+      <div class="two-col">
+        <div class="field">
+          <label>
+            <span class="kz">Мекен-жай</span>
+            <span class="ru">Адрес</span>
+          </label>
+          <input type="text" name="address" placeholder="Алматы, Абай даңғылы 10...">
+        </div>
+        <div class="field">
+          <label>
+            <span class="kz">Жұмыс уақыты</span>
+            <span class="ru">Рабочие часы</span>
+          </label>
+          <input type="text" name="work_hours" placeholder="Дс–Жс 09:00 – 20:00">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>
+          <span class="kz">Ескі сайт (болса)</span>
+          <span class="ru">Старый сайт (если есть)</span>
+        </label>
+        <input type="url" name="old_site" placeholder="https://...">
+      </div>
+
+      <div class="field">
+        <label>
+          <span class="kz">Компания қалай жұмыс жасайды?</span>
+          <span class="ru">Как работает компания?</span>
+        </label>
+        <div class="check-group">
+          <label><input type="checkbox" name="work_type" value="offline"><span>🏪 Оффлайн</span></label>
+          <label><input type="checkbox" name="work_type" value="online"><span>💻 Онлайн</span></label>
+          <label><input type="checkbox" name="work_type" value="both"><span>🌐 Екеуі де / Оба</span></label>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- 2. CONTACTS -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div class="section-card">
+    <div class="section-head">
+      <span class="icon">📞</span>
+      <div class="titles">
+        <div class="kz-title">2. Байланыс ақпараты</div>
+        <div class="ru-title">2. Контактная информация</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="two-col">
+        <div class="field">
+          <label>
+            <span class="kz">Аты-жөні <span class="req">*</span></span>
+            <span class="ru">ФИО ответственного лица</span>
+          </label>
+          <input type="text" name="contact_name" required placeholder="Айгерім Иванова">
+        </div>
+        <div class="field">
+          <label>
+            <span class="kz">Телефон / WhatsApp <span class="req">*</span></span>
+            <span class="ru">Телефон / WhatsApp</span>
+          </label>
+          <input type="tel" name="phone" required placeholder="+7 777 000 0000">
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="field">
+          <label><span class="kz">Email</span></label>
+          <input type="email" name="email" placeholder="email@example.com">
+        </div>
+        <div class="field">
+          <label><span class="kz">Telegram</span></label>
+          <input type="text" name="telegram" placeholder="@username">
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="field">
+          <label><span class="kz">Instagram</span></label>
+          <input type="text" name="instagram" placeholder="@username">
+        </div>
+        <div class="field">
+          <label><span class="kz">TikTok</span></label>
+          <input type="text" name="tiktok" placeholder="@username">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- 3. 2GIS -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div class="section-card">
+    <div class="section-head">
+      <span class="icon">🗺️</span>
+      <div class="titles">
+        <div class="kz-title">3. 2GIS және Карта сілтемелері</div>
+        <div class="ru-title">3. Ссылки на 2GIS и карты</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="note-box">
+        <span class="kz">⚠️ 2GIS-те компанияны ашып, URL-ді көшіріп жіберіңіз.</span>
+        <span class="ru">Откройте компанию в 2GIS, скопируйте URL и вставьте ниже.</span>
+      </div>
+      <div class="field">
+        <label>
+          <span class="kz">2GIS сілтемесі №1 <span class="req">*</span></span>
+          <span class="ru">Ссылка на 2GIS №1</span>
+        </label>
+        <input type="url" name="gis1" required placeholder="https://2gis.kz/...">
+      </div>
+      <div class="field">
+        <label>
+          <span class="kz">2GIS сілтемесі №2 (болса)</span>
+          <span class="ru">Ссылка на 2GIS №2 (если есть)</span>
+        </label>
+        <input type="url" name="gis2" placeholder="https://2gis.kz/...">
+      </div>
+      <div class="two-col">
+        <div class="field">
+          <label><span class="kz">Google Maps</span></label>
+          <input type="url" name="google_maps" placeholder="https://maps.google.com/...">
+        </div>
+        <div class="field">
+          <label><span class="kz">Yandex Maps</span></label>
+          <input type="url" name="yandex_maps" placeholder="https://yandex.kz/maps/...">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- 4. REVIEWS -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div class="section-card">
+    <div class="section-head">
+      <span class="icon">⭐</span>
+      <div class="titles">
+        <div class="kz-title">4. Пікірлер / Отзывтар</div>
+        <div class="ru-title">4. Отзывы клиентов</div>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <!-- 4.1 Written screenshots -->
+      <div class="sub-section-title" style="margin-bottom:12px;">
+        <span class="step-badge">4.1</span> 📝 Жазбаша пікір скриншоттары / Скриншоты отзывов
+      </div>
+      <div class="note-box">
+        <span class="kz">⚠️ Скриншоттарды тікелей жүктеңіз (JPG, PNG). Бір жолда барлығын таңдай аласыз.</span>
+        <span class="ru">Загрузите скриншоты напрямую (JPG, PNG). Можно выбрать несколько сразу.</span>
+      </div>
+      <div class="field">
+        <div class="file-zone" id="zone-reviews">
+          <input type="file" name="review_screenshots" multiple accept="image/*" onchange="previewFiles(this,'prev-reviews')">
+          <div class="fz-icon">📸</div>
+          <div class="fz-title">Скриншоттарды осында жүктеңіз / Загрузите скриншоты</div>
+          <div class="fz-hint">JPG, PNG · Барлығын бір жолда таңдаңыз / Выберите все сразу · макс 5 МБ/файл</div>
+        </div>
+        <div class="file-preview" id="prev-reviews"></div>
+      </div>
+      <div class="field">
+        <label>
+          <span class="kz">Скриншоттар қайда жарияланған?</span>
+          <span class="ru">Где опубликованы отзывы?</span>
+        </label>
+        <div class="check-group">
+          <label><input type="checkbox" name="review_platform" value="2gis"><span>2GIS</span></label>
+          <label><input type="checkbox" name="review_platform" value="google"><span>Google</span></label>
+          <label><input type="checkbox" name="review_platform" value="instagram"><span>Instagram</span></label>
+          <label><input type="checkbox" name="review_platform" value="telegram"><span>Telegram</span></label>
+          <label><input type="checkbox" name="review_platform" value="other"><span>Басқа / Другое</span></label>
+        </div>
+      </div>
+
+      <!-- 4.2 Video reviews -->
+      <div class="sub-section">
+        <div class="sub-section-title">
+          <span class="step-badge">4.2</span> 🎥 Видео пікірлер / Видеоотзывы
+        </div>
+        <div class="note-box">
+          <span class="kz">⚠️ Видео үлкен болса — Google Drive/Яндекс Дискке жүктеп, сілтемені жіберіңіз.</span>
+          <span class="ru">Если видео большие — загрузите на Google Drive/Яндекс Диск и вставьте ссылку ниже.</span>
+        </div>
+        <div class="field">
+          <div class="file-zone">
+            <input type="file" name="video_reviews" multiple accept="video/*" onchange="previewFiles(this,'prev-videos')">
+            <div class="fz-icon">🎬</div>
+            <div class="fz-title">Кіші видео жүктеу / Загрузить небольшое видео</div>
+            <div class="fz-hint">MP4, MOV · макс 5 МБ/файл</div>
+          </div>
+          <div class="file-preview" id="prev-videos"></div>
+        </div>
+        <div class="field">
+          <label>
+            <span class="kz">Үлкен видеолардың Google Drive / YouTube сілтемесі</span>
+            <span class="ru">Ссылка на Google Drive / YouTube для больших видео</span>
+          </label>
+          <textarea name="video_links" placeholder="https://drive.google.com/...&#10;https://youtube.com/...&#10;(Әр сілтемені жаңа жолға / Каждую ссылку на новой строке)"></textarea>
+        </div>
+      </div>
+
+      <!-- 4.3 Audio reviews -->
+      <div class="sub-section">
+        <div class="sub-section-title">
+          <span class="step-badge">4.3</span> 🎙️ Аудио пікірлер / Аудиоотзывы
+        </div>
+        <div class="field">
+          <div class="file-zone">
+            <input type="file" name="audio_reviews" multiple accept="audio/*" onchange="previewFiles(this,'prev-audio')">
+            <div class="fz-icon">🎵</div>
+            <div class="fz-title">Аудио жүктеу / Загрузить аудио</div>
+            <div class="fz-hint">MP3, WAV, OGG · макс 5 МБ/файл</div>
+          </div>
+          <div class="file-preview" id="prev-audio"></div>
+        </div>
+        <div class="field">
+          <label>
+            <span class="kz">Үлкен аудиолардың Drive сілтемесі</span>
+            <span class="ru">Ссылка на Drive для больших аудио</span>
+          </label>
+          <input type="url" name="audio_links" placeholder="https://drive.google.com/...">
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- 5. PHOTOS & MEDIA -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div class="section-card">
+    <div class="section-head">
+      <span class="icon">📸</span>
+      <div class="titles">
+        <div class="kz-title">5. Фотолар және Медиа контент</div>
+        <div class="ru-title">5. Фотографии и медиаконтент</div>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <div class="note-box">
+        <span class="kz">⚠️ Кем дегенде 15–20 HD сапалы фото жіберіңіз. Үлкен файлдарды Drive сілтемесімен жіберіңіз.</span>
+        <span class="ru">Пришлите минимум 15–20 фото в HD. Для больших файлов используйте ссылку на Drive.</span>
+      </div>
+
+      <!-- Company photos -->
+      <div class="sub-section-title" style="margin-bottom:12px;">
+        <span class="step-badge">5.1</span> 🏢 Компания / Салон фотолары
+      </div>
+      <div class="field">
+        <div class="file-zone">
+          <input type="file" name="company_photos" multiple accept="image/*" onchange="previewFiles(this,'prev-company')">
+          <div class="fz-icon">🏠</div>
+          <div class="fz-title">Кеңсе / Салон / Дүкен фотолары</div>
+          <div class="fz-hint">JPG, PNG · бірнеше файл таңдауға болады</div>
+        </div>
+        <div class="file-preview" id="prev-company"></div>
+      </div>
+
+      <!-- Team photos -->
+      <div class="sub-section">
+        <div class="sub-section-title">
+          <span class="step-badge">5.2</span> 👥 Команда фотолары / Фото команды
+        </div>
+        <div class="field">
+          <div class="file-zone">
+            <input type="file" name="team_photos" multiple accept="image/*" onchange="previewFiles(this,'prev-team')">
+            <div class="fz-icon">👨‍👩‍👧‍👦</div>
+            <div class="fz-title">Команда / Қызметкерлер фотолары</div>
+            <div class="fz-hint">JPG, PNG</div>
+          </div>
+          <div class="file-preview" id="prev-team"></div>
+        </div>
+        <div class="field">
+          <label>
+            <span class="kz">Команда мүшелерінің аты-жөні + қызметі</span>
+            <span class="ru">ФИО и должности членов команды</span>
+          </label>
+          <textarea name="team_list" placeholder="1. Айгерім — шаш маманы&#10;2. Дана — маникюрші&#10;..."></textarea>
+        </div>
+      </div>
+
+      <!-- Product/service photos -->
+      <div class="sub-section">
+        <div class="sub-section-title">
+          <span class="step-badge">5.3</span> 🛍️ Өнім / Қызмет фотолары
+        </div>
+        <div class="field">
+          <div class="file-zone">
+            <input type="file" name="product_photos" multiple accept="image/*" onchange="previewFiles(this,'prev-products')">
+            <div class="fz-icon">✨</div>
+            <div class="fz-title">Өнім / Қызмет / "Дейін-Кейін" фотолары</div>
+            <div class="fz-hint">JPG, PNG</div>
+          </div>
+          <div class="file-preview" id="prev-products"></div>
+        </div>
+      </div>
+
+      <!-- Large files drive link -->
+      <div class="sub-section">
+        <div class="field">
+          <label>
+            <span class="kz">📁 Барлық фотолардың Google Drive / Яндекс Диск сілтемесі (үлкен файлдар үшін)</span>
+            <span class="ru">Ссылка на Google Drive / Яндекс Диск (для больших файлов)</span>
+          </label>
+          <input type="url" name="photos_drive" placeholder="https://drive.google.com/drive/folders/...">
+        </div>
+      </div>
+
+      <!-- Logo -->
+      <div class="sub-section">
+        <div class="sub-section-title">
+          <span class="step-badge">5.4</span> 🎨 Логотип және Брендинг
+        </div>
+        <div class="field">
+          <div class="file-zone">
+            <input type="file" name="logo" multiple accept=".svg,.png,.ai,.pdf,.jpg,.eps" onchange="previewFiles(this,'prev-logo')">
+            <div class="fz-icon">🎯</div>
+            <div class="fz-title">Логотип файлы / Файл логотипа</div>
+            <div class="fz-hint">SVG, PNG, AI, PDF — барлық форматтар / все форматы</div>
+          </div>
+          <div class="file-preview" id="prev-logo"></div>
+        </div>
+        <div class="two-col">
+          <div class="field">
+            <label>
+              <span class="kz">Брендтік түстер (HEX)</span>
+              <span class="ru">Фирменные цвета (HEX)</span>
+            </label>
+            <input type="text" name="brand_colors" placeholder="#2D5F8A, #F4A500...">
+          </div>
+          <div class="field">
+            <label>
+              <span class="kz">Брендтік қаріптер</span>
+              <span class="ru">Фирменные шрифты</span>
+            </label>
+            <input type="text" name="brand_fonts" placeholder="Montserrat, Arial...">
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- 6. CERTIFICATES -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div class="section-card">
+    <div class="section-head">
+      <span class="icon">🏆</span>
+      <div class="titles">
+        <div class="kz-title">6. Сертификаттар және Құжаттар</div>
+        <div class="ru-title">6. Сертификаты и документы</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="field">
+        <div class="file-zone">
+          <input type="file" name="certificates" multiple accept="image/*,.pdf" onchange="previewFiles(this,'prev-certs')">
+          <div class="fz-icon">📜</div>
+          <div class="fz-title">Сертификаттар, Наградалар, Лицензиялар</div>
+          <div class="fz-hint">JPG, PNG, PDF</div>
+        </div>
+        <div class="file-preview" id="prev-certs"></div>
+      </div>
+      <div class="field">
+        <label>
+          <span class="kz">Сертификаттардың атаулары / сипаттамасы</span>
+          <span class="ru">Названия и описание сертификатов</span>
+        </label>
+        <textarea name="cert_description" placeholder="1. Маникюр бойынша халықаралық сертификат — 2023&#10;2. ..."></textarea>
+      </div>
+      <div class="field">
+        <label>
+          <span class="kz">БАҚ / СМИ жарияланымдарының сілтемелері</span>
+          <span class="ru">Ссылки на публикации в СМИ</span>
+        </label>
+        <textarea name="media_links" placeholder="https://..."></textarea>
+      </div>
+      <div class="field">
+        <label>
+          <span class="kz">Серіктестер / Брендтер тізімі</span>
+          <span class="ru">Список партнёров / брендов</span>
+        </label>
+        <textarea name="partners" placeholder="1. L'Oréal&#10;2. OPI..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- 7. CONTENT & DESIGN -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div class="section-card">
+    <div class="section-head">
+      <span class="icon">✍️</span>
+      <div class="titles">
+        <div class="kz-title">7. Сайт мазмұны және Дизайн</div>
+        <div class="ru-title">7. Контент и дизайн сайта</div>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <div class="field">
+        <label>
+          <span class="kz">Сайт тілдері <span class="req">*</span></span>
+          <span class="ru">Языки сайта</span>
+        </label>
+        <div class="check-group">
+          <label><input type="checkbox" name="site_lang" value="kz"><span>🇰🇿 Қазақша</span></label>
+          <label><input type="checkbox" name="site_lang" value="ru"><span>🇷🇺 Орысша</span></label>
+          <label><input type="checkbox" name="site_lang" value="en"><span>🇬🇧 Ағылшынша</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>
+          <span class="kz">Ұрандар / Слоган</span>
+          <span class="ru">Слоган / Девиз компании</span>
+        </label>
+        <input type="text" name="slogan" placeholder="Сіздің сұлулығыңыз — біздің мақсатымыз...">
+      </div>
+
+      <div class="field">
+        <label>
+          <span class="kz">Компания тарихы / миссиясы</span>
+          <span class="ru">История и миссия компании</span>
+        </label>
+        <textarea name="about" placeholder="Компания 2018 жылы Алматыда ашылды..."></textarea>
+      </div>
+
+      <div class="field">
+        <label>
+          <span class="kz">Бағалар кестесі</span>
+          <span class="ru">Прайс-лист / Цены</span>
+        </label>
+        <textarea name="price_list" placeholder="Маникюр — 5000 ₸&#10;Педикюр — 7000 ₸&#10;..."></textarea>
+      </div>
+
+      <div class="field">
+        <label>
+          <span class="kz">Акциялар / Ерекше ұсыныстар</span>
+          <span class="ru">Акции / Спецпредложения</span>
+        </label>
+        <textarea name="promotions" placeholder="Алғашқы келушіге 20% жеңілдік..."></textarea>
+      </div>
+
+      <div class="sub-section">
+        <div class="sub-section-title" style="margin-bottom:12px;">🎨 Дизайн талаптары / Требования к дизайну</div>
+
+        <div class="field">
+          <label>
+            <span class="kz">Ұнайтын дизайн стилі</span>
+            <span class="ru">Предпочитаемый стиль дизайна</span>
+          </label>
+          <div class="check-group">
+            <label><input type="radio" name="design_style" value="minimal"><span>🤍 Минималист</span></label>
+            <label><input type="radio" name="design_style" value="classic"><span>🏛️ Классик</span></label>
+            <label><input type="radio" name="design_style" value="modern"><span>⚡ Заманауи</span></label>
+            <label><input type="radio" name="design_style" value="luxury"><span>💎 Люкс / Премиум</span></label>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <label>
+              <span class="kz">Ұнаған сайт мысалдары</span>
+              <span class="ru">Примеры понравившихся сайтов</span>
+            </label>
+            <textarea name="liked_sites" placeholder="https://..."></textarea>
+          </div>
+          <div class="field">
+            <label>
+              <span class="kz">Ұнамаған сайт мысалдары</span>
+              <span class="ru">Примеры НЕпонравившихся сайтов</span>
+            </label>
+            <textarea name="disliked_sites" placeholder="https://..."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- 8. TECHNICAL -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div class="section-card">
+    <div class="section-head">
+      <span class="icon">⚙️</span>
+      <div class="titles">
+        <div class="kz-title">8. Техникалық және Мақсатты аудитория</div>
+        <div class="ru-title">8. Технические требования и целевая аудитория</div>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <div class="field">
+        <label>
+          <span class="kz">Сайтқа кіргенде клиент не істеуі керек? <span class="req">*</span></span>
+          <span class="ru">Что должен сделать посетитель сайта?</span>
+        </label>
+        <div class="check-group">
+          <label><input type="checkbox" name="goal" value="record"><span>📅 Онлайн жазылу</span></label>
+          <label><input type="checkbox" name="goal" value="call"><span>📞 Қоңырау шалу</span></label>
+          <label><input type="checkbox" name="goal" value="order"><span>🛒 Тапсырыс беру</span></label>
+          <label><input type="checkbox" name="goal" value="whatsapp"><span>💬 WhatsApp жазу</span></label>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="field">
+          <label>
+            <span class="kz">Мақсатты аудитория жасы</span>
+            <span class="ru">Возраст целевой аудитории</span>
+          </label>
+          <input type="text" name="audience_age" placeholder="18–35 жас / лет">
+        </div>
+        <div class="field">
+          <label>
+            <span class="kz">Клиенттің кіріс деңгейі</span>
+            <span class="ru">Уровень дохода клиентов</span>
+          </label>
+          <div class="check-group" style="margin-top:4px;">
+            <label><input type="radio" name="income" value="economy"><span>Эконом</span></label>
+            <label><input type="radio" name="income" value="middle"><span>Орта</span></label>
+            <label><input type="radio" name="income" value="high"><span>Жоғары</span></label>
+            <label><input type="radio" name="income" value="premium"><span>Премиум</span></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>
+          <span class="kz">Қосымша функциялар / Дополнительный функционал</span>
+        </label>
+        <div class="check-group">
+          <label><input type="checkbox" name="features" value="booking"><span>📅 Онлайн бронирование</span></label>
+          <label><input type="checkbox" name="features" value="payment"><span>💳 Онлайн оплата</span></label>
+          <label><input type="checkbox" name="features" value="chatbot"><span>🤖 Чат-бот</span></label>
+          <label><input type="checkbox" name="features" value="map"><span>🗺️ Карта на сайте</span></label>
+          <label><input type="checkbox" name="features" value="insta"><span>📱 Instagram лента</span></label>
+          <label><input type="checkbox" name="features" value="crm"><span>📊 CRM интеграция</span></label>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- 9. BUDGET & DEADLINE -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div class="section-card">
+    <div class="section-head">
+      <span class="icon">💰</span>
+      <div class="titles">
+        <div class="kz-title">9. Мерзім, Бюджет және Қосымша</div>
+        <div class="ru-title">9. Сроки, бюджет и дополнительно</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="two-col">
+        <div class="field">
+          <label>
+            <span class="kz">Сайт дайын болуы керек мерзімі</span>
+            <span class="ru">Желаемый срок готовности</span>
+          </label>
+          <input type="text" name="deadline" placeholder="2025 жылдың тамызы / Август 2025">
+        </div>
+        <div class="field">
+          <label>
+            <span class="kz">Болжамды бюджет</span>
+            <span class="ru">Планируемый бюджет</span>
+          </label>
+          <input type="text" name="budget" placeholder="_____________ ₸">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>
+          <span class="kz">Бәсекелестер (атауы + сайты)</span>
+          <span class="ru">Конкуренты (название + сайт)</span>
+        </label>
+        <textarea name="competitors" placeholder="1. Competitor.kz&#10;2. ..."></textarea>
+      </div>
+
+      <div class="field">
+        <label>
+          <span class="kz">Қосымша пікірлер, тілектер немесе сұрақтар</span>
+          <span class="ru">Дополнительные пожелания, вопросы или комментарии</span>
+        </label>
+        <textarea name="comments" style="min-height:120px;" placeholder="Кез келген қосымша ақпарат..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUBMIT -->
+  <div class="submit-wrap">
+    <button type="submit" class="btn-submit">
+      🚀 Брифті жіберу / Отправить бриф
+    </button>
+    <p class="submit-note">
+      ✅ Жіберілгеннен кейін 24 сағат ішінде хабарласамыз.<br>
+      После отправки мы свяжемся с вами в течение 24 часов.
+    </p>
+  </div>
+
+</form>
+
+<!-- SUCCESS SCREEN (hidden by default) -->
+<div class="success-screen" id="successScreen">
+  <div class="icon">🎉</div>
+  <h2>Бриф жіберілді! / Бриф отправлен!</h2>
+  <p>Рақмет! Біз жақын арада хабарласамыз.<br>Спасибо! Мы свяжемся с вами в ближайшее время.</p>
+  <p style="margin-top:16px;">
+    📞 <a href="https://wa.me/77780197491" style="color:var(--brand); font-weight:600;">WhatsApp: +7 778 019 7491</a>
+  </p>
+</div>
+
+</div><!-- /form-wrap -->
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  © 2025 <strong>NIISHA.DEV</strong> — Кәсіби сайт жасау / Профессиональная разработка сайтов<br>
+  <a href="https://wa.me/77780197491">+7 778 019 7491</a> · <a href="mailto:minaikhan.saltanat@gmail.com">minaikhan.saltanat@gmail.com</a>
+</footer>
+
+<script>
+// ── FILE PREVIEW ──────────────────────────────────────────────────────────────
+function previewFiles(input, previewId) {
+  const container = document.getElementById(previewId);
+  container.innerHTML = '';
+  Array.from(input.files).forEach(file => {
+    const chip = document.createElement('div');
+    chip.className = 'file-chip';
+    const icon = file.type.startsWith('image') ? '🖼️' :
+                 file.type.startsWith('video') ? '🎬' :
+                 file.type.startsWith('audio') ? '🎵' : '📄';
+    chip.innerHTML = `${icon} ${file.name} <span class="rm" title="Жою / Удалить">✕</span>`;
+    container.appendChild(chip);
+  });
+}
+
+// ── PROGRESS ──────────────────────────────────────────────────────────────────
+function updateProgress() {
+  const required = document.querySelectorAll('[required]');
+  let filled = 0;
+  required.forEach(el => {
+    if (el.value && el.value.trim() !== '') filled++;
+  });
+  const pct = Math.round((filled / required.length) * 100);
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = pct + '% аяқталды / заполнено';
+}
+
+document.querySelectorAll('input, textarea, select').forEach(el => {
+  el.addEventListener('input', updateProgress);
+  el.addEventListener('change', updateProgress);
+});
+
+// ── SUBMIT HANDLER ────────────────────────────────────────────────────────────
+document.getElementById('briefForm').addEventListener('submit', function(e) {
+  const btn = this.querySelector('.btn-submit');
+  btn.textContent = '⏳ Жіберілуде... / Отправляем...';
+  btn.disabled = true;
+});
+
+// ── CHECK URL PARAMS (success redirect) ──────────────────────────────────────
+if (window.location.search.includes('success')) {
+  document.getElementById('briefForm').style.display = 'none';
+  document.getElementById('successScreen').style.display = 'block';
+}
+
+// Set redirect back to same page with ?success
+(function(){
+  const hiddenNext = document.querySelector('input[name="_next"]');
+  if(hiddenNext) hiddenNext.value = window.location.href.split('?')[0] + '?success=1';
+})();
+</script>
+
+</body>
+</html>
